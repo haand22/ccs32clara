@@ -142,27 +142,20 @@ void hardwareInterface_setStateC(void)
 
 void hardwareInterface_setRGB(uint8_t rgb)
 {
-   /* Controls the three discrete LEDs.
-    * bit 0: red
-    * bit 1: green
-    * bit 2: blue
-    */
-   (rgb & RGB_RED) ? DigIo::red_out.Set() : DigIo::red_out.Clear();
-   (rgb & RGB_GREEN) ? DigIo::green_out.Set() : DigIo::green_out.Clear();
-   (rgb & RGB_BLUE) ? DigIo::blue_out.Set() : DigIo::blue_out.Clear();
+    if (rgb & RGB_RED)
+        DigIo::red_out.Set();
+    else
+        DigIo::red_out.Clear();
 
-   (rgb & RGB_CYAN) ? DigIo::blue_out.Set() : DigIo::blue_out.Clear();
-   (rgb & RGB_CYAN) ? DigIo::green_out.Set() : DigIo::green_out.Clear();
+    if (rgb & RGB_GREEN)
+        DigIo::green_out.Set();
+    else
+        DigIo::green_out.Clear();
 
-   (rgb & RGB_MAGENTA) ? DigIo::blue_out.Set() : DigIo::blue_out.Clear();
-   (rgb & RGB_MAGENTA) ? DigIo::red_out.Set() : DigIo::red_out.Clear();
-
-   (rgb & RGB_YELLOW) ? DigIo::red_out.Set() : DigIo::red_out.Clear();
-   (rgb & RGB_YELLOW) ? DigIo::green_out.Set() : DigIo::green_out.Clear();
-
-   (rgb & RGB_WHITE) ? DigIo::blue_out.Set() : DigIo::blue_out.Clear();
-   (rgb & RGB_WHITE) ? DigIo::green_out.Set() : DigIo::green_out.Clear();
-   (rgb & RGB_WHITE) ? DigIo::red_out.Set() : DigIo::red_out.Clear();
+    if (rgb & RGB_BLUE)
+        DigIo::blue_out.Set();
+    else
+        DigIo::blue_out.Clear();
 }
 
 void hardwareInteface_setHBridge(uint16_t out1duty_4k, uint16_t out2duty_4k)

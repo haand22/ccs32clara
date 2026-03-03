@@ -1,3 +1,18 @@
+# OWN COMMENTS
+
+
+FLASHING with ST Link v2
+
+STM32_Programmer_CLI -c port=SWD mode=UR -w stm32_canloader.hex 0x08000000 -w stm32_ccs.hex 0x08001000 -v -rst 
+
+
+Compile software with 
+
+
+
+MSYS2UCRT64 terminal
+make
+
 
 # ccs32clara
 

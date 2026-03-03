@@ -2,14 +2,14 @@
 
 /* Global Defines */
 
-#define RGB_OFF 0
-#define RGB_RED 1
-#define RGB_GREEN 2
-#define RGB_YELLOW 3
-#define RGB_BLUE 4
-#define RGB_MAGENTA 5
-#define RGB_CYAN 6
-#define RGB_WHITE 7
+// #define RGB_OFF 0
+// #define RGB_RED 1
+// #define RGB_GREEN 2
+// #define RGB_YELLOW 3
+// #define RGB_BLUE 4
+// #define RGB_MAGENTA 5
+// #define RGB_CYAN 6
+// #define RGB_WHITE 7
 
 
 
