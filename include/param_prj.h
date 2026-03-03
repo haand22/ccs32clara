@@ -44,7 +44,7 @@
 
 #include "myLogging.h"
 
-//Next param id (increase when adding new parameter!): 38
+//Next param id (increase when adding new parameter!): 39
 //Next value Id: 2041
 /*              category     name                  unit       min     max     default id */
 #define PARAM_LIST \
@@ -77,6 +77,7 @@
     TESTP_ENTRY(CAT_CHARGE,  BatteryVoltage,       "V",       0,      1000,   0,      6   ) \
     TESTP_ENTRY(CAT_CHARGE,  enable,               OFFON,     0,      1,      1,      23  ) \
     TESTP_ENTRY(CAT_CHARGE,  AcObcState,           ACOBCSTT,  0,      5,      0,      29  ) \
+    PARAM_ENTRY(CAT_CHARGE,  StopRequest,          STOP_REQ,  0,      1,      0,      38  ) \
     PARAM_ENTRY(CAT_TEST,    DemoVoltage,          "V",       0,      500,    0,      20  ) \
     PARAM_ENTRY(CAT_TEST,    DemoControl,          DEMOCTRL,  0,      511,    0,      25  ) \
     TESTP_ENTRY(CAT_TEST,    ActuatorTest,         ACTEST,    0,      9,      0,      9   ) \
@@ -145,6 +146,7 @@
 #define PORTSTAT     "0=Idle, 1=PluggedIn, 2=Ready, 3=ChargingAC, 4=ChargingDC, 5=Stopping, 6=Unlock, 7=PortError"
 #define LCKCVAR      "0=TimeBased_VirtualFeedback, 1=TimeBased_HwFeedback, 2=FeedbackBased"
 #define TEMPTYPE     "0=NTC, 1=PT1000"
+#define STOP_REQ     "0=None, 1=StopCharge"
 
 #define PARAM_ID_SUM_START_OFFSET GITHUB_RUN_NUMBER
 
