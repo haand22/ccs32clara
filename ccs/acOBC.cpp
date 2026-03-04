@@ -272,7 +272,7 @@ static void triggerActions()
     {
         uint8_t requestedState = Param::GetInt(Param::AcObcState);
 
-        if (pushbutton_isPressed500ms())//if push button is pressed we stop charging
+        if (pushbutton_isPressed())//if push button is pressed we stop charging
         {
             if(requestedState != OBC_IDLE)
             {

@@ -41,7 +41,7 @@ static void pushbutton_processPushButtonSeries(void)
 	}
 }
 
-bool pushbutton_isPressed500ms()
+bool pushbutton_isPressed()
 {
 	return (Param::GetInt(Param::StopRequest) == 1) ||
 		   ((Param::GetInt(Param::AllowUnlock) == 1) && // If unlocking is allowed, and button has been pressed long enough

@@ -142,20 +142,20 @@ void hardwareInterface_setStateC(void)
 
 void hardwareInterface_setRGB(uint8_t rgb)
 {
-    if (rgb & RGB_RED)
-        DigIo::red_out.Set();
-    else
-        DigIo::red_out.Clear();
+   if (rgb & RGB_RED)
+      DigIo::red_out.Set();
+   else
+      DigIo::red_out.Clear();
 
-    if (rgb & RGB_GREEN)
-        DigIo::green_out.Set();
-    else
-        DigIo::green_out.Clear();
+   if (rgb & RGB_GREEN)
+      DigIo::green_out.Set();
+   else
+      DigIo::green_out.Clear();
 
-    if (rgb & RGB_BLUE)
-        DigIo::blue_out.Set();
-    else
-        DigIo::blue_out.Clear();
+   if (rgb & RGB_BLUE)
+      DigIo::blue_out.Set();
+   else
+      DigIo::blue_out.Clear();
 }
 
 void hardwareInteface_setHBridge(uint16_t out1duty_4k, uint16_t out2duty_4k)
@@ -191,7 +191,7 @@ uint8_t hardwareInterface_getPowerRelayConfirmation(void)
 bool hardwareInterface_stopChargeRequested()
 {
    uint8_t stopReason = STOP_REASON_NONE;
-   if (pushbutton_isPressed500ms())
+   if (pushbutton_isPressed())
    {
       stopReason = STOP_REASON_BUTTON;
       Param::SetInt(Param::StopReason, stopReason);
@@ -271,27 +271,48 @@ static void hwIf_handleContactorRequests(void)
    }
    hardwareInteface_setContactorPwm(dutyContactor1, dutyContactor2);
 }
+/*
+Checkpoint
+102   SLAC
+140   ATTENUATION
 
+
+
+
+*/
 static void handleApplicationRGBLeds(void)
 {
    // Yellow when button is pressed
    if (AnaIn::button.Get() < 1000)
    {
+      if (pushbutton_isPressed())
+      {
+         /* if the button is pressed long enough, we consider this as a stop request, and show red. */
+         hardwareInterface_setRGB(RGB_OFF);
+         return;
+      }
+      // If yellow is set, unlit yellow, otherwise set yellow. This way we have a blinking yellow when the button is pressed, which is a nice visual feedback for the user.
+      if ((DigIo::red_out.Get()) && (DigIo::green_out.Get()) && (!DigIo::blue_out.Get()))
+      {
+         hardwareInterface_setRGB(RGB_OFF);
+         return;
+      }
       hardwareInterface_setRGB(RGB_YELLOW);
       return;
    }
 
    LedBlinkDivider++;
-   if (acOBC_isBasicAcCharging())
-   {
-      /* In case of analog AC charging, we take the LED state from the acOBC handler, and do not care for the PLC modem state. */
-      hardwareInterface_setRGB(acOBC_getRGB());
-      return;
-   }
+   // Don't even do AC...
+   // if (acOBC_isBasicAcCharging())
+   // {
+   //    /* In case of analog AC charging, we take the LED state from the acOBC handler, and do not care for the PLC modem state. */
+   //    hardwareInterface_setRGB(acOBC_getRGB());
+   //    return;
+   // }
    if (checkpointNumber < 100)
    {
       /* modem is sleeping (or defective), or modem search ongoing */
-      hardwareInterface_setRGB(RGB_YELLOW);
+      hardwareInterface_setRGB(RGB_OFF);
       return;
    }
    else if ((checkpointNumber >= 100) && (checkpointNumber < 150))
@@ -361,7 +382,7 @@ static void handleApplicationRGBLeds(void)
    {
       if (LedBlinkDivider & 4) /* very fast flashing during the welding detection */
       {
-         hardwareInterface_setRGB(RGB_YELLOW);
+         hardwareInterface_setRGB(RGB_BLUE);
          return;
       }
       else

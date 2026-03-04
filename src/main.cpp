@@ -125,7 +125,7 @@ static void Ms30Task()
     //cyclicLcdUpdate();
     hardwareInterface_cyclic();
     pushbutton_handlePushbutton();
-    Param::SetInt(Param::ButtonPushed, pushbutton_isPressed500ms());
+    Param::SetInt(Param::ButtonPushed, pushbutton_isPressed());
     ErrorMessage::SetTime(rtc_get_counter_val());
 }
 
