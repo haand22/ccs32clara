@@ -117,7 +117,7 @@ uint8_t hardwareInterface_getSoc(void)
 
 uint8_t hardwareInterface_getIsAccuFull(void)
 {
-   return Param::GetInt(Param::soc) > 95;
+   return Param::GetInt(Param::soc) > 100; /* we consider the accu as full, if SOC is above 100% */
 }
 
 void hardwareInterface_setPowerRelaysOn(uint8_t contactorSelection)
